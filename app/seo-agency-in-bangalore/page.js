@@ -28,7 +28,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Best SEO Agency in Bangalore | Digital Solution 360",
     description:
-      "SEO, local SEO, technical SEO and content optimization services in Bangalore.",
+      "SEO, local SEO,  technical SEO and content optimization services in Bangalore.",
     images: [
       "https://www.digitalsolution360.com/images/seo-agency-bangalore-og.webp",
     ],
