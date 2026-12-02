@@ -340,7 +340,7 @@ export default function SEOAgencyBangalore() {
         <section className="relative flex min-h-[560px] items-center overflow-hidden px-4 pb-20 pt-32 sm:px-8 lg:min-h-[650px] lg:px-16">
           <div className="absolute inset-0">
             <img
-              src="/services/seo-agency-bangalore-og.webp"
+              src="/images/seo-agency-bangalore-og.webp"
               alt="SEO Agency in Bangalore"
               className="h-full w-full object-cover"
               fetchPriority="high"
@@ -442,7 +442,7 @@ export default function SEOAgencyBangalore() {
 
                 <div className="mb-7 overflow-hidden rounded-2xl">
                   <img
-                    src="/images/seo-agency-bangalore-og.webp"
+                    src="/services/seo-agency-bangalore-og.webp"
                     alt="Digital Solution 360 SEO Services in Bangalore"
                     className="max-h-[420px] w-full object-cover"
                     loading="lazy"
