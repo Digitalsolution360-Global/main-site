@@ -437,7 +437,7 @@ export default function SEOAgencyBangalore() {
                 <SectionHeading
                   eyebrow="SEO Growth Strategy"
                   title="Best SEO Agency in Bangalore: Drive Real Organic Growth with Digital Solution 360"
-                  description="23 & 24 Nov 2026"
+                
                 />
 
                 <div className="mb-7 overflow-hidden rounded-2xl">
