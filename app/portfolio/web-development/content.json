@@ -1,200 +1,7 @@
 {
   "projects": [
-{
-  "id": 1,
-  "title": "Max Photo Studio",
-  "subtitle": "Professional Photography & Studio Services",
-  "description": "Max Photo Studio offers professional photography services for personal, commercial, and special occasions. The website showcases photography services, creative work, and studio information through an attractive and user-friendly layout.",
-  "image": "/portfolio/website/maxphotostudio.webp",
-  "tags": [
-    "Photography",
-    "Photo Studio",
-    "Creative Services",
-    "Portfolio Website",
-    "Responsive Design"
-  ],
-  "highlights": [
-    "Professional Photography Service Showcase",
-    "Attractive Photography Portfolio",
-    "Creative Image Presentation",
-    "User-Friendly Website Navigation",
-    "Responsive Design for All Devices",
-    "Contact and Inquiry Information"
-  ],
-  "isLink": false,
-  "link": ""
-},
-{
-  "id": 2,
-  "title": "Deb Air Express",
-  "subtitle": "Air Cargo & Logistics Services",
-  "description": "Deb Air Express provides an online business presence for air express, cargo, and logistics-related services. The website presents service information, company details, and contact options in a professional and accessible format.",
-  "image": "/portfolio/website/debairexpress.webp",
-  "tags": [
-    "Logistics",
-    "Air Cargo",
-    "Express Delivery",
-    "Transportation",
-    "Corporate Website"
-  ],
-  "highlights": [
-    "Professional Logistics Website Design",
-    "Air Express and Cargo Service Showcase",
-    "Clear Service Information",
-    "Business-Focused Website Layout",
-    "Responsive and Mobile-Friendly Design",
-    "Contact and Inquiry Integration"
-  ],
-  "isLink": false,
-  "link": ""
-},
-{
-  "id": 3,
-  "title": "Midflora Herbal",
-  "subtitle": "Herbal Products & Wellness Brand",
-  "description": "Midflora Herbal showcases herbal and wellness-related products through a brand-focused website. The website provides visitors with product information, brand details, and an easy browsing experience.",
-  "image": "/portfolio/website/midfloraherbal.webp",
-  "tags": [
-    "Herbal Products",
-    "Wellness",
-    "Healthcare",
-    "Product Showcase",
-    "Brand Website"
-  ],
-  "highlights": [
-    "Herbal Product Showcase",
-    "Brand-Focused Website Design",
-    "Product Information Sections",
-    "Clean and User-Friendly Layout",
-    "Responsive Website Development",
-    "Easy Navigation and Contact Options"
-  ],
-  "isLink": false,
-  "link": ""
-},
-{
-  "id": 4,
-  "title": "Jiwan Shaadi",
-  "subtitle": "Matrimonial & Wedding Services Platform",
-  "description": "Jiwan Shaadi is a matrimonial-focused platform designed to provide an online presence for people seeking marriage and meaningful relationships. The website presents its services and platform information through a simple and accessible interface.",
-  "image": "/portfolio/website/jiwanshaadi.webp",
-  "tags": [
-    "Matrimonial Website",
-    "Wedding Services",
-    "Marriage Platform",
-    "Online Platform",
-    "Responsive Design"
-  ],
-  "highlights": [
-    "Matrimonial Platform Presentation",
-    "Marriage and Relationship-Focused Content",
-    "Simple and User-Friendly Navigation",
-    "Professional Website Layout",
-    "Responsive Design for Mobile and Desktop",
-    "Contact and Inquiry Options"
-  ],
-  "isLink": false,
-  "link": ""
-},
-{
-  "id": 5,
-  "title": "OM Tattoos",
-  "subtitle": "Professional Tattoo Studio Website",
-  "description": "OM Tattoos showcases tattoo artistry and studio services through a visually engaging website. The website highlights creative work, tattoo designs, and studio information with a focus on user experience.",
-  "image": "/portfolio/website/omtattoos.webp",
-  "tags": [
-    "Tattoo Studio",
-    "Creative Portfolio",
-    "Tattoo Designs",
-    "Art & Design",
-    "Responsive Website"
-  ],
-  "highlights": [
-    "Tattoo Studio Service Showcase",
-    "Creative Tattoo Portfolio Presentation",
-    "Visually Engaging Website Design",
-    "Studio and Service Information",
-    "Mobile-Friendly Layout",
-    "Contact and Inquiry Integration"
-  ],
-  "isLink": true,
-  "link": "https://www.omtattoos.in/"
-},
-{
-  "id": 6,
-  "title": "Jeevan Parivartan",
-  "subtitle": "Personal Growth & Transformation Platform",
-  "description": "Jeevan Parivartan presents information and services focused on personal growth, positive transformation, and development. The website provides a structured platform for visitors to explore its offerings and connect.",
-  "image": "/portfolio/website/jeevanparivartan.webp",
-  "tags": [
-    "Personal Development",
-    "Transformation",
-    "Wellness",
-    "Informational Website",
-    "Responsive Design"
-  ],
-  "highlights": [
-    "Personal Growth and Transformation Content",
-    "Service-Oriented Website Structure",
-    "Clean and Professional Design",
-    "Easy-to-Use Navigation",
-    "Responsive Website Layout",
-    "Contact and Inquiry Options"
-  ],
-  "isLink": true,
-  "link": "https://www.jeevanparivartan.com/"
-},
-{
-  "id": 7,
-  "title": "Kiran Italia",
-  "subtitle": "Corporate Business Website",
-  "description": "Kiran Italia features a professional corporate web presence designed to present the business, its offerings, and company information. The website uses a structured layout to make business information accessible to visitors.",
-  "image": "/portfolio/website/kiranitalia.webp",
-  "tags": [
-    "Corporate Website",
-    "Business",
-    "Company Profile",
-    "Professional Design",
-    "Responsive Development"
-  ],
-  "highlights": [
-    "Professional Corporate Website Design",
-    "Business and Company Information",
-    "Structured Content Presentation",
-    "Clean and Modern User Interface",
-    "Responsive Design",
-    "Contact and Business Inquiry Options"
-  ],
-  "isLink": true,
-  "link": "https://www.kiranitalia.it/"
-},
-{
-  "id": 8,
-  "title": "Omni Logistics",
-  "subtitle": "Packers & Movers and Logistics Services",
-  "description": "Omni Logistics provides a professional online presence for packing, moving, and logistics services. The website presents business information and service details in a clear and accessible format for customers.",
-  "image": "/portfolio/website/packersandmoversjalandhar.webp",
-  "tags": [
-    "Packers & Movers",
-    "Logistics",
-    "Transportation",
-    "Relocation Services",
-    "Business Website"
-  ],
-  "highlights": [
-    "Packers and Movers Service Showcase",
-    "Logistics and Relocation Information",
-    "Professional Business Website Layout",
-    "Clear Service Presentation",
-    "Responsive and Mobile-Friendly Design",
-    "Customer Contact and Inquiry Options"
-  ],
-  "isLink": false,
-  "link": ""
-},
-
     {
-      "id": 9,
+      "id": 1,
       "title": "French Club Jammu",
       "subtitle": "French Language Institute & Training Center",
       "description": "French Club Jammu is a professional language institute offering structured French language courses from beginner to advanced levels. The institute focuses on practical communication, certified training, flexible timings, and both online and offline learning options for students, professionals, and language enthusiasts.",
@@ -221,7 +28,7 @@
       "link": "https://www.frenchclubjammu.com/"
     },
     {
-      "id": 10,
+      "id": 2,
       "title": "Ceilkraft",
       "subtitle": "False Ceiling & Interior Solutions",
       "description": "A professional false ceiling contractor delivering high-quality ceiling installations for residential and commercial spaces with modern designs, durable materials, and expert craftsmanship.",
@@ -246,7 +53,7 @@
       "link": "https://www.ceilkraft.com/"
     },
     {
-      "id": 11,
+      "id": 3,
       "title": "Atithi Home",
       "subtitle": "Premium Homestay & Hospitality Website",
       "description": "Designed and developed a modern hospitality website with a focus on comfort, trust, and seamless booking experience, ensuring responsiveness and user-friendly navigation.",
@@ -271,7 +78,7 @@
       "link": "https://www.atithihome.com/"
     },
     {
-      "id": 12,
+      "id": 4,
       "title": "Max Align Dental",
       "subtitle": "Modern Dental Clinic Website",
       "description": "Developed from scratch using Frontend, HTML5, CSS3, Bootstrap 5, Responsive Design, and JavaScript to ensure complete control over design and performance.",
@@ -297,7 +104,7 @@
       "link": "https://maxaligndental.com"
     },
     {
-      "id": 13,
+      "id": 5,
       "title": "Sri Poly Clinic",
       "subtitle": "Modern Multi-Specialty Clinic Website",
       "description": "A fully customized medical website built using Next.js, HTML5, CSS3, Tailwind CSS, JavaScript, and responsive design principles. Optimized for speed, security, and seamless user experience with Vercel hosting and Google Analytics (GA4).",
@@ -324,7 +131,7 @@
       "link": "https://www.sripolyclinic.com/"
     },
     {
-      "id": 14,
+      "id": 6,
       "title": "Andheri Dental Care",
       "subtitle": "Modern Dental Clinic Website",
       "description": "Developed from scratch using Frontend, HTML5, CSS3, Bootstrap 5, Responsive Design, and JavaScript to ensure complete control over design and performance.",
@@ -350,7 +157,7 @@
       "link": "https://andheridentalcare.com"
     },
     {
-      "id": 15,
+      "id": 7,
       "title": "Preesha Global",
       "subtitle": "Corporate Business Website",
       "description": "Built on WordPress for flexibility, easy management, and scalability tailored to corporate business needs.",
@@ -379,7 +186,7 @@
       "link": "https://preeshaglobal.com"
     },
     {
-      "id": 16,
+      "id": 8,
       "title": "Bliss32 Dental Care",
       "subtitle": "Dental Clinic Website",
       "description": "Developed from scratch using Frontend, HTML5, CSS3, Bootstrap 5, Responsive Design, Backend, Dynamic Blog Management and JavaScript to ensure complete control over design and performance.",
@@ -405,7 +212,7 @@
       "link": "https://bliss32.com"
     },
     {
-      "id": 17,
+      "id": 9,
       "title": "The Great Herbal",
       "subtitle": "E-commerce Redesign",
       "description": "Built on WordPress for flexibility, easy management, and scalability tailored to skincare & cosmetics industries.",
@@ -433,7 +240,7 @@
       "link": "https://thegreatherbal.com"
     },
     {
-      "id": 18,
+      "id": 10,
       "title": "Prudent Business Ventures",
       "subtitle": "Corporate Web Presence",
       "description": "Built on WordPress for flexibility, scalability, and ease of content management without technical complexity.",
@@ -461,7 +268,7 @@
       "link": "https://prudentbv.nl/"
     },
     {
-      "id": 19,
+      "id": 11,
       "title": "Raj Nursing Home",
       "subtitle": "Local SEO Boost",
       "description": "Developed from scratch using HTML5, CSS3, Bootstrap 5, and JavaScript to ensure complete control over design and performance.",
@@ -489,7 +296,7 @@
       "link": "https://www.rajnursinghome.com/"
     },
     {
-  "id": 20,
+  "id": 12,
   "title": "St. Joseph’s Convent School Jharsuguda",
   "subtitle": "CBSE Affiliated School & Educational Institution",
   "description": "St. Joseph’s Convent School, Jharsuguda is a reputed CBSE-affiliated institution dedicated to providing quality education with strong moral values. The school focuses on holistic student development through academics, co-curricular activities, discipline, and modern teaching methodologies, ensuring students excel in both education and life skills.",
@@ -516,7 +323,7 @@
   "link": "https://www.sjcsjharsuguda.in/"
 },
 {
-  "id": 21,
+  "id": 13,
   "title": "Mayfair Hill Resort",
   "subtitle": "Luxury Resort & Hospitality Experience",
   "description": "Mayfair Hill Resort is a premium hospitality destination offering a luxurious and relaxing stay experience amidst scenic surroundings. The resort provides world-class amenities, elegant accommodations, fine dining, and a serene atmosphere, making it ideal for vacations, corporate events, and special occasions.",
@@ -543,7 +350,7 @@
   "link": "https://www.mayfairhillresort.in/"
 },
 {
-  "id": 22,
+  "id": 14,
   "title": "Farsan Gold",
   "subtitle": "Premium Snacks & Namkeen Brand",
   "description": "Farsan Gold is a well-known brand offering a wide range of high-quality snacks and traditional namkeen products. The website showcases their diverse product lineup, commitment to taste and hygiene, and modern packaging standards, making it easy for customers to explore and connect with the brand.",
@@ -570,7 +377,7 @@
   "link": "https://www.farsangold.com/"
 },
 {
-  "id": 23,
+  "id": 15,
   "title": "Geo Decision Analytics",
   "subtitle": "Data Analytics & Geospatial Intelligence Solutions",
   "description": "Geo Decision Analytics is a technology-driven company specializing in data analytics, geospatial intelligence, and decision support solutions. The website highlights their expertise in transforming complex data into actionable insights for businesses, governments, and organizations through advanced analytics and innovative technologies.",
@@ -597,7 +404,7 @@
   "link": "https://www.geodecisionanalytics.com/"
 },
 {
-  "id": 24,
+  "id": 16,
   "title": "Aerospace Aluminum",
   "subtitle": "Aluminum Products & Industrial Supply Solutions",
   "description": "Aerospace Aluminum is a leading supplier of high-quality aluminum products catering to aerospace, industrial, and engineering sectors. The website showcases a wide range of aluminum sheets, plates, rods, and custom solutions designed to meet precision and durability standards required in modern manufacturing industries.",
@@ -622,6 +429,200 @@
   ],
   "isLink": true,
   "link": "https://www.aerospacealuminum.in/"
+},
+    {
+  "id": 17,
+  "title": "Max Photo Studio",
+  "subtitle": "Professional Photography & Studio Services",
+  "description": "Max Photo Studio offers professional photography services for personal, commercial, and special occasions. The website showcases photography services, creative work, and studio information through an attractive and user-friendly layout.",
+  "image": "/portfolio/website/maxphotostudio.webp",
+  "tags": [
+    "Photography",
+    "Photo Studio",
+    "Creative Services",
+    "Portfolio Website",
+    "Responsive Design"
+  ],
+  "highlights": [
+    "Professional Photography Service Showcase",
+    "Attractive Photography Portfolio",
+    "Creative Image Presentation",
+    "User-Friendly Website Navigation",
+    "Responsive Design for All Devices",
+    "Contact and Inquiry Information"
+  ],
+  "isLink": false,
+  "link": ""
+},
+{
+  "id": 18,
+  "title": "Deb Air Express",
+  "subtitle": "Air Cargo & Logistics Services",
+  "description": "Deb Air Express provides an online business presence for air express, cargo, and logistics-related services. The website presents service information, company details, and contact options in a professional and accessible format.",
+  "image": "/portfolio/website/debairexpress.webp",
+  "tags": [
+    "Logistics",
+    "Air Cargo",
+    "Express Delivery",
+    "Transportation",
+    "Corporate Website"
+  ],
+  "highlights": [
+    "Professional Logistics Website Design",
+    "Air Express and Cargo Service Showcase",
+    "Clear Service Information",
+    "Business-Focused Website Layout",
+    "Responsive and Mobile-Friendly Design",
+    "Contact and Inquiry Integration"
+  ],
+  "isLink": false,
+  "link": ""
+},
+{
+  "id": 19,
+  "title": "Midflora Herbal",
+  "subtitle": "Herbal Products & Wellness Brand",
+  "description": "Midflora Herbal showcases herbal and wellness-related products through a brand-focused website. The website provides visitors with product information, brand details, and an easy browsing experience.",
+  "image": "/portfolio/website/midfloraherbal.webp",
+  "tags": [
+    "Herbal Products",
+    "Wellness",
+    "Healthcare",
+    "Product Showcase",
+    "Brand Website"
+  ],
+  "highlights": [
+    "Herbal Product Showcase",
+    "Brand-Focused Website Design",
+    "Product Information Sections",
+    "Clean and User-Friendly Layout",
+    "Responsive Website Development",
+    "Easy Navigation and Contact Options"
+  ],
+  "isLink": false,
+  "link": ""
+},
+{
+  "id": 20,
+  "title": "Jiwan Shaadi",
+  "subtitle": "Matrimonial & Wedding Services Platform",
+  "description": "Jiwan Shaadi is a matrimonial-focused platform designed to provide an online presence for people seeking marriage and meaningful relationships. The website presents its services and platform information through a simple and accessible interface.",
+  "image": "/portfolio/website/jiwanshaadi.webp",
+  "tags": [
+    "Matrimonial Website",
+    "Wedding Services",
+    "Marriage Platform",
+    "Online Platform",
+    "Responsive Design"
+  ],
+  "highlights": [
+    "Matrimonial Platform Presentation",
+    "Marriage and Relationship-Focused Content",
+    "Simple and User-Friendly Navigation",
+    "Professional Website Layout",
+    "Responsive Design for Mobile and Desktop",
+    "Contact and Inquiry Options"
+  ],
+  "isLink": false,
+  "link": ""
+},
+{
+  "id": 21,
+  "title": "OM Tattoos",
+  "subtitle": "Professional Tattoo Studio Website",
+  "description": "OM Tattoos showcases tattoo artistry and studio services through a visually engaging website. The website highlights creative work, tattoo designs, and studio information with a focus on user experience.",
+  "image": "/portfolio/website/omtattoos.webp",
+  "tags": [
+    "Tattoo Studio",
+    "Creative Portfolio",
+    "Tattoo Designs",
+    "Art & Design",
+    "Responsive Website"
+  ],
+  "highlights": [
+    "Tattoo Studio Service Showcase",
+    "Creative Tattoo Portfolio Presentation",
+    "Visually Engaging Website Design",
+    "Studio and Service Information",
+    "Mobile-Friendly Layout",
+    "Contact and Inquiry Integration"
+  ],
+  "isLink": true,
+  "link": "https://www.omtattoos.in/"
+},
+{
+  "id": 22,
+  "title": "Jeevan Parivartan",
+  "subtitle": "Personal Growth & Transformation Platform",
+  "description": "Jeevan Parivartan presents information and services focused on personal growth, positive transformation, and development. The website provides a structured platform for visitors to explore its offerings and connect.",
+  "image": "/portfolio/website/jeevanparivartan.webp",
+  "tags": [
+    "Personal Development",
+    "Transformation",
+    "Wellness",
+    "Informational Website",
+    "Responsive Design"
+  ],
+  "highlights": [
+    "Personal Growth and Transformation Content",
+    "Service-Oriented Website Structure",
+    "Clean and Professional Design",
+    "Easy-to-Use Navigation",
+    "Responsive Website Layout",
+    "Contact and Inquiry Options"
+  ],
+  "isLink": true,
+  "link": "https://www.jeevanparivartan.com/"
+},
+{
+  "id": 23,
+  "title": "Kiran Italia",
+  "subtitle": "Corporate Business Website",
+  "description": "Kiran Italia features a professional corporate web presence designed to present the business, its offerings, and company information. The website uses a structured layout to make business information accessible to visitors.",
+  "image": "/portfolio/website/kiranitalia.webp",
+  "tags": [
+    "Corporate Website",
+    "Business",
+    "Company Profile",
+    "Professional Design",
+    "Responsive Development"
+  ],
+  "highlights": [
+    "Professional Corporate Website Design",
+    "Business and Company Information",
+    "Structured Content Presentation",
+    "Clean and Modern User Interface",
+    "Responsive Design",
+    "Contact and Business Inquiry Options"
+  ],
+  "isLink": true,
+  "link": "https://www.kiranitalia.it/"
+},
+{
+  "id": 24,
+  "title": "Omni Logistics",
+  "subtitle": "Packers & Movers and Logistics Services",
+  "description": "Omni Logistics provides a professional online presence for packing, moving, and logistics services. The website presents business information and service details in a clear and accessible format for customers.",
+  "image": "/portfolio/website/packersandmoversjalandhar.webp",
+  "tags": [
+    "Packers & Movers",
+    "Logistics",
+    "Transportation",
+    "Relocation Services",
+    "Business Website"
+  ],
+  "highlights": [
+    "Packers and Movers Service Showcase",
+    "Logistics and Relocation Information",
+    "Professional Business Website Layout",
+    "Clear Service Presentation",
+    "Responsive and Mobile-Friendly Design",
+    "Customer Contact and Inquiry Options"
+  ],
+  "isLink": false,
+  "link": ""
 }
+
+
   ]
 }
