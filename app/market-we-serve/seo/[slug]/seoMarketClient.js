@@ -3,26 +3,49 @@
 import BgLayout from '@/components/layout/bgLayout';
 import React, { useState, useEffect, use } from 'react';
 import { motion } from 'motion/react';
-import { IconHome, IconChevronRight, IconMapPin, IconCheck, IconStar,IconStarFilled, IconPhone, IconMail, IconUser, IconCode, IconDeviceMobile, IconShoppingCart, IconRocket, IconLock, IconBolt, IconTrendingUp, IconChevronDown,IconArrowRight, IconChecks, IconSearch, IconChartBar, IconTarget   } from '@tabler/icons-react';
+import {
+  IconCheck,
+  IconStar,
+  IconStarFilled,
+  IconPhone,
+  IconMail,
+  IconUser,
+  IconCode,
+  IconShoppingCart,
+  IconRocket,
+  IconLock,
+  IconBolt,
+  IconTrendingUp,
+  IconChevronDown,
+  IconArrowRight,
+  IconChecks,
+  IconSearch,
+  IconChartBar,
+  IconTarget
+} from '@tabler/icons-react';
 import Link from 'next/link';
 import Clients from '@/components/sections/clients';
 import LocationStructuredData from '@/components/seo/LocationStructuredData';
 
 export default function SEOPage({ params }) {
   const { slug } = use(params);
+
   const [locationData, setLocationData] = useState(null);
   const [locationType, setLocationType] = useState(null);
   const [serviceType, setServiceType] = useState(null);
   const [loading, setLoading] = useState(true);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: ''
   });
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showThankYou, setShowThankYou] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
+  // LOCATION API - ORIGINAL FUNCTIONALITY
   useEffect(() => {
     fetchLocationData();
   }, [slug]);
@@ -31,9 +54,8 @@ export default function SEOPage({ params }) {
     try {
       const response = await fetch(`/api/locations/details/${slug}`);
       const data = await response.json();
-      
+
       if (data.location) {
-        // Store full location data including IDs for structured data
         setLocationData(data.location);
         setLocationType(data.locationType);
         setServiceType(data.serviceType);
@@ -45,20 +67,22 @@ export default function SEOPage({ params }) {
     }
   };
 
+  // FORM INPUT
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
   };
 
+  // FORM SUBMISSION - ORIGINAL API
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
     try {
-      // Save to database
       await fetch('/api/contacts', {
         method: 'POST',
         headers: {
@@ -78,7 +102,6 @@ export default function SEOPage({ params }) {
         })
       });
 
-      // Send email notification
       await fetch('https://formsubmit.co/globalweb3600@gmail.com', {
         method: 'POST',
         headers: {
@@ -96,9 +119,15 @@ export default function SEOPage({ params }) {
         })
       });
 
-      setFormData({ name: '', email: '', phone: '' });
+      setFormData({
+        name: '',
+        email: '',
+        phone: ''
+      });
+
       setShowThankYou(true);
       setTimeout(() => setShowThankYou(false), 5000);
+
     } catch (error) {
       console.error('Form submission error:', error);
       alert('Failed to submit form. Please try again.');
@@ -107,38 +136,41 @@ export default function SEOPage({ params }) {
     }
   };
 
+  // LOADING
   if (loading) {
     return (
       <BgLayout>
-        <div className='flex items-center justify-center min-h-screen'>
-          <div className='text-center'>
-            <div className='inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600'></div>
-            <p className='mt-4 text-gray-600'>Loading...</p>
+        <div className="flex items-center justify-center min-h-screen">
+          <div className="text-center">
+            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+            <p className="mt-4 text-gray-600">Loading...</p>
           </div>
         </div>
       </BgLayout>
     );
   }
 
-  // Get location name based on type
-  const cityName = locationType === 'city' 
+  // DYNAMIC LOCATION DATA
+  const cityName = locationType === 'city'
     ? (locationData?.city || locationData?.name)
     : locationType === 'state'
     ? locationData?.name
     : locationData?.name || slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-  
+
   const stateName = locationData?.state_name || locationData?.state || '';
   const countryName = locationData?.country_name || locationData?.country || '';
+
   const locationId =
-  locationType === 'city' ? locationData?.city_id || locationData?.id || 0 :
-  locationType === 'state' ? locationData?.state_id || locationData?.id || 0 :
-  locationType === 'country' ? locationData?.id || 0 : 0;
+    locationType === 'city' ? locationData?.city_id || locationData?.id || 0 :
+    locationType === 'state' ? locationData?.state_id || locationData?.id || 0 :
+    locationType === 'country' ? locationData?.id || 0 : 0;
 
   const revNum = locationId + 1000;
-  // Get parent slugs
+
   const countrySlug = locationData?.country_slug;
   const stateSlug = locationData?.state_slug;
 
+  // SEO SERVICES
   const seoServices = [
     {
       icon: <IconSearch size={40} />,
@@ -178,6 +210,7 @@ export default function SEOPage({ params }) {
     }
   ];
 
+  // WHY CHOOSE US
   const whyChooseUs = [
     'Proven track record with measurable results',
     'Transparent reporting and regular updates',
@@ -187,17 +220,18 @@ export default function SEOPage({ params }) {
     'Local market knowledge and expertise'
   ];
 
+  // FAQ
   const faqs = [
     {
       question: `How long does SEO take to show results in ${cityName}?`,
       answer: `SEO is a long-term investment. Typically, you'll start seeing improvements in 3-6 months, with significant results in 6-12 months. The timeline varies based on competition, current website status, and industry in ${cityName}.`
     },
     {
-      question: `What is the difference between organic SEO and paid advertising?`,
-      answer: `Organic SEO focuses on earning rankings naturally through quality content and optimization, providing long-term sustainable traffic. Paid ads give immediate visibility but stop when you stop paying. SEO builds lasting value for your business.`
+      question: 'What is the difference between organic SEO and paid advertising?',
+      answer: 'Organic SEO focuses on earning rankings naturally through quality content and optimization, providing long-term sustainable traffic. Paid ads give immediate visibility but stop when you stop paying. SEO builds lasting value for your business.'
     },
     {
-      question: `Do you guarantee first page rankings on Google?`,
+      question: 'Do you guarantee first page rankings on Google?',
       answer: `No reputable SEO company can guarantee specific rankings as Google's algorithm is constantly evolving. However, we use proven strategies that significantly improve your visibility and drive qualified traffic to your website in ${cityName}.`
     },
     {
@@ -205,12 +239,12 @@ export default function SEOPage({ params }) {
       answer: `Local SEO optimizes your online presence for location-based searches. It's crucial for businesses in ${cityName} as it helps you appear when customers search for services "near me" or in ${cityName}, driving foot traffic and local leads.`
     },
     {
-      question: `How do you measure SEO success?`,
+      question: 'How do you measure SEO success?',
       answer: `We track multiple metrics including organic traffic growth, keyword rankings, conversion rates, bounce rates, and ROI. You'll receive detailed monthly reports showing progress and the impact on your business goals in ${cityName}.`
     }
   ];
 
-  // Generate FAQ Schema
+  // FAQ SCHEMA
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -223,632 +257,1126 @@ export default function SEOPage({ params }) {
       }
     }))
   };
-   // Generate Review Schema
-const reviewSchema = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Digital Solution 360",
-  "image": "https://www.digitalsolution360.com/logo.png",
-  "description": `Digital Solution 360 offers professional SEO services in ${cityName}. Get world-class quality at affordable prices. Contact us at +919990556217 for custom solutions tailored to your business needs.`,
-  "brand": {
-    "@type": "Brand",
-    "name": "Digital Solution 360"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": 4.5,
-    "reviewCount": revNum, // number of reviews
-  }
-};
+
+  // REVIEW SCHEMA
+  const reviewSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Digital Solution 360",
+    "image": "https://www.digitalsolution360.com/logo.png",
+    "description": `Digital Solution 360 offers professional SEO services in ${cityName}. Get world-class quality at affordable prices. Contact us at +919990556217 for custom solutions tailored to your business needs.`,
+    "brand": {
+      "@type": "Brand",
+      "name": "Digital Solution 360"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 4.5,
+      "reviewCount": revNum
+    }
+  };
 
   return (
     <BgLayout>
-      {/* Structured Data for SEO */}
-      <LocationStructuredData 
+
+      {/* STRUCTURED DATA */}
+      <LocationStructuredData
         locationData={locationData}
         locationType={locationType}
         serviceType={serviceType}
       />
 
-      {/* FAQ Schema Markup */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema)
+        }}
       />
-      {/* Review Schema Markup */}
+
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(reviewSchema)
+        }}
       />
-      {/* Hero Section */}
-            <section className='relative min-h-[55vh] flex items-center px-4 md:px-8 lg:px-16 pt-24 pb-12 overflow-hidden'>
-              <div className='absolute inset-0 z-0'>
-                <div className='absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-800/90 to-purple-900/70 z-10' />
+
+      <main className="bg-white text-slate-900 overflow-hidden">
+
+        {/* ================= HERO SECTION ================= */}
+
+        <section className="relative isolate bg-gradient-to-br from-sky-50 via-white to-blue-100 pt-24 sm:pt-28 pb-12 lg:pb-16">
+
+          <div className="absolute inset-y-0 right-0 w-full lg:w-[48%] bg-gradient-to-l from-sky-200/70 to-transparent pointer-events-none" />
+
+          <div className="absolute right-8 top-24 hidden lg:grid grid-cols-8 gap-3 opacity-40">
+            {Array.from({ length: 40 }).map((_, i) => (
+              <span key={i} className="w-1 h-1 rounded-full bg-blue-500" />
+            ))}
+          </div>
+
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-9 lg:gap-12 items-center">
+
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65 }}
+            >
+
+              {/* BREADCRUMB */}
+
+              <nav className="mb-5 text-xs sm:text-sm font-medium text-slate-500 flex flex-wrap items-center gap-2">
+
+                <Link href="/" className="hover:text-blue-600">
+                  Home
+                </Link>
+
+                <span>/</span>
+
+                {(locationType === 'city' || locationType === 'state') && countryName && countrySlug && (
+                  <>
+                    <Link href={`/${countrySlug}`} className="hover:text-blue-600">
+                      {countryName}
+                    </Link>
+                    <span>/</span>
+                  </>
+                )}
+
+                {locationType === 'city' && stateName && stateSlug && (
+                  <>
+                    <Link href={`/${stateSlug}`} className="hover:text-blue-600">
+                      {stateName}
+                    </Link>
+                    <span>/</span>
+                  </>
+                )}
+
+                <span className="text-blue-700">
+                  SEO in {cityName}
+                </span>
+
+              </nav>
+
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/80 px-3 py-1.5 text-xs font-bold text-blue-700 shadow-sm">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                SEO Agency in {cityName}
+              </span>
+
+              <h1 className="mt-5 max-w-2xl text-3xl sm:text-4xl lg:text-[48px] leading-[1.12] font-extrabold tracking-tight text-slate-900">
+                Grow Your Business with Professional SEO Services in{' '}
+                <span className="text-blue-600">{cityName}</span>
+              </h1>
+
+              <p className="mt-5 max-w-xl text-sm sm:text-base leading-7 text-slate-600">
+                Improve your online visibility, reach the right audience and attract more qualified customers. Digital Solution 360 builds focused SEO strategies that help businesses in {cityName} grow online.
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+
+                <button
+                  onClick={() => window.dispatchEvent(new Event('openFloatPopup'))}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700"
+                >
+                  Get Free Consultation
+                  <IconArrowRight size={18} />
+                </button>
+
+                <a
+                  href="#seo-services"
+                  className="inline-flex items-center justify-center rounded-lg border border-blue-600 bg-white px-6 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-50"
+                >
+                  Explore SEO Services
+                </a>
+
+              </div>
+
+              <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-xs sm:text-sm font-semibold text-slate-700">
+
+                {[
+                  'Technical SEO',
+                  'Local Search Visibility',
+                  'Mobile-Friendly Strategy',
+                  'Transparent Reporting'
+                ].map((item) => (
+                  <span key={item} className="inline-flex items-center gap-1.5">
+                    <IconCheck size={17} className="text-blue-600" />
+                    {item}
+                  </span>
+                ))}
+
+              </div>
+
+              {/* STATS */}
+
+              <div className="mt-8 flex flex-wrap gap-3">
+
+                <div className="flex items-center gap-3 rounded-xl border border-blue-100 bg-white/90 px-4 py-3 shadow-sm">
+
+                  <div className="flex gap-0.5">
+                    {[...Array(5)].map((_, i) => (
+                      <IconStarFilled
+                        key={i}
+                        size={13}
+                        className="text-amber-400"
+                      />
+                    ))}
+                  </div>
+
+                  <div>
+                    <p className="text-xl font-extrabold leading-none text-slate-900">
+                      1640
+                    </p>
+                    <p className="mt-1 text-[11px] text-slate-500">
+                      Ratings
+                    </p>
+                  </div>
+
+                </div>
+
+                <div className="flex items-center gap-3 rounded-xl border border-blue-100 bg-white/90 px-4 py-3 shadow-sm">
+
+                  <IconChecks size={25} className="text-emerald-600" />
+
+                  <div>
+                    <p className="text-xl font-extrabold leading-none text-slate-900">
+                      253+
+                    </p>
+                    <p className="mt-1 text-[11px] text-slate-500">
+                      Projects Done
+                    </p>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </motion.div>
+
+            {/* HERO IMAGE */}
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.75 }}
+              className="relative"
+            >
+
+              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-blue-300/40 to-cyan-200/30 blur-xl" />
+
+              <div className="relative overflow-hidden rounded-2xl border border-white bg-white p-2 shadow-2xl shadow-blue-900/15">
+
                 <img
                   src="/market/seo/hero-image.webp"
-                  alt={`SEO Services in ${cityName}`}
-                  className='w-full h-full object-cover'
+                  alt={`SEO services in ${cityName}`}
+                  className="h-[260px] sm:h-[350px] lg:h-[420px] w-full rounded-xl object-cover"
                 />
+
               </div>
-            
-              <div className='max-w-7xl mx-auto relative z-20 w-full'>
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8 }}
-                >
-                  {/* Breadcrumb */}
-                  <nav className='py-3 pl-0 px-4 md:px-8 md:pl-0 lg:px-16 lg:pl-0 mb-4 inline-block'>
-                    <div className='mx-auto'>
-                      <ol className='flex flex-wrap items-center gap-1 text-xs'>
-                        <li>
-                          <Link
-                            href="/"
-                            className="text-white hover:text-amber-500 transition-colors"
-                          >
-                            Home
-                          </Link>
-                        </li>
-            
-                        {(locationType === "city" || locationType === "state") &&
-                          countryName &&
-                          countrySlug && (
-                            <>
-                              <li className="text-white">›</li>
-                              <li>
-                                <Link
-                                  href={`/${countrySlug}`}
-                                  className="text-white hover:text-amber-500 transition-colors"
-                                >
-                                  {countryName}
-                                </Link>
-                              </li>
-                            </>
-                          )}
-            
-                        {locationType === "city" && stateName && stateSlug && (
-                          <>
-                            <li className="text-white">›</li>
-                            <li>
-                              <Link
-                                href={`/${stateSlug}`}
-                                className="text-white hover:text-amber-500 transition-colors"
-                              >
-                                {stateName}
-                              </Link>
-                            </li>
-                          </>
-                        )}
-            
-                        <li className="text-white">›</li>
-                        <li>
-                          <span className="text-amber-500 font-medium">
-                             Seo in {cityName}
-                          </span>
-                        </li>
-                      </ol>
-                    </div>
-                  </nav>
-            
-                  {/* Heading */}
-                  <h1 className='text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 max-w-5xl'>
-                    Grow Your Business on the Internet with Professional SEO in <span className="text-amber-400">{cityName}</span>
-                  </h1>
-            
-                  {/* Description */}
-                  <p className='text-lg md:text-xl text-gray-200 leading-relaxed max-w-3xl mb-8'>
-                    Have you ever wondered why some companies appear on top of Google but other companies are buried in the later pages? It is visible in the digital era.
-                  </p>
-            
-                  {/* CTA */}
-                  <div className='flex flex-wrap gap-4 mb-8'>
-                    <button
-                      onClick={() => window.dispatchEvent(new Event("openFloatPopup"))}
-                      className='bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-xl inline-flex items-center gap-2'
-                    >
-                      Get Free Consultation
-                      <IconArrowRight className='w-5 h-5' />
-                    </button>
+
+              <div className="absolute -bottom-4 left-3 sm:left-8 rounded-xl border border-blue-100 bg-white px-4 py-3 shadow-xl">
+
+                <div className="flex items-center gap-2">
+
+                  <span className="rounded-lg bg-blue-50 p-2 text-blue-600">
+                    <IconTrendingUp size={22} />
+                  </span>
+
+                  <div>
+                    <p className="text-xs font-bold text-slate-900">
+                      Search visibility
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      Built for long-term growth
+                    </p>
                   </div>
-            
-                  {/* Stats */}
-                  <div className='flex flex-wrap gap-6'>
-                    <div className='flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-3 rounded-lg border border-white/20'>
-                      <div className='flex items-center gap-1'>
-                        {[...Array(5)].map((_, i) => (
-                          <IconStarFilled
-                            key={i}
-                            className='w-4 h-4 text-amber-400'
-                          />
-                        ))}
-                      </div>
-            
-                      <div>
-                        <div className='text-2xl font-bold text-white'>1640</div>
-                        <div className='text-sm text-gray-300'>Ratings</div>
-                      </div>
-                    </div>
-                     <div className='flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-3 rounded-lg border border-white/20'>
-                      <IconChecks className='w-6 h-6 text-emerald-400' />
-                      <div>
-                        <div className='text-2xl font-bold text-white'>253+</div>
-                        <div className='text-sm text-gray-300'>Projects Done</div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
+
+                </div>
+
               </div>
-            </section>
 
-      {/* Introduction Section with Form */}
-      <section className='py-10' id='learn-more'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-          <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
-            {/* Content Column - 2/3 */}
-            <div className='lg:col-span-2 space-y-12'>
-              {/* Section 1 */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className='grid grid-cols-1 md:grid-cols-2 gap-6 items-center'
-              >
-                <div className='order-2 md:order-1'>
-                  <p className='text-gray-700 leading-relaxed mb-4'>
-                    Whether you are running a small company or a global brand, your internet success will be predetermined by the ease of finding you. It is at this point that SEO services play their role and particularly when applied by experts who know how to make search engines drivers of growth of your company.
-                  </p>
-                  <p className='text-gray-700 leading-relaxed'>
-                    In this paper, we will examine the importance of SEO services in {cityName}, the difference between professional, local, and eCommerce SEO and how the best SEO agencies can make the online presence of your brand a success story that can successfully last.
-                  </p>
-                </div>
-                <div className='order-1 md:order-2'>
-                  <img
-                    src="/market/seo/seo-1.png"
-                    alt="SEO Services"
-                    className='w-full h-64 object-cover rounded-2xl shadow-lg'
-                  />
-                </div>
-              </motion.div>
+            </motion.div>
 
-              {/* Section 2 */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className='grid grid-cols-1 md:grid-cols-2 gap-6 items-center'
-              >
-                <div>
-                  <img
-                    src="/market/seo/seo-2.png"
-                    alt="Understanding SEO"
-                    className='w-full h-64 object-cover rounded-2xl shadow-lg'
-                  />
-                </div>
-                <div>
-                  <h3 className='text-2xl font-bold text-gray-900 mb-4'>
-                    The Best Understanding of SEO: The Online Acumen
-                  </h3>
-                  <p className='text-gray-700 leading-relaxed mb-4'>
-                    The technique of increasing your ranking on search engines can be referred to as Search Engine Optimization, or SEO. As prospective customers seek out the goods or services which you offer, the search engine optimization will make sure that your company is there at the right time.
-                  </p>
-                  <p className='text-gray-700 leading-relaxed'>
-                    It is not all about keyword cramming. Effective SEO aims at gaining trust, credibility, and relevancy.
-                  </p>
-                </div>
-              </motion.div>
+          </div>
+        </section>
 
-              {/* Section 3 */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className='grid grid-cols-1 md:grid-cols-2 gap-6 items-center'
-              >
-                <div className='order-2 md:order-1'>
-                  <h3 className='text-2xl font-bold text-gray-900 mb-4'>
-                    Professional SEO in {cityName}
-                  </h3>
-                  <p className='text-gray-700 leading-relaxed mb-4'>
-                    Why Do {cityName} Businesses require professional SEO services? {cityName} has become the place of innovations, luxury, and digital revolution. Competency is required in the face of all these businesses struggling to draw attention online.
-                  </p>
-                  <p className='text-gray-700 leading-relaxed'>
-                    Professional SEO helps companies to come up with strategies that reach the right audience and use those keywords that are relevant to the intent of the buyer.
-                  </p>
-                </div>
-                <div className='order-1 md:order-2'>
-                  <img
-                    src="/market/seo/seo-3.png"
-                    alt="Professional SEO"
-                    className='w-full h-64 object-cover rounded-2xl shadow-lg'
-                  />
-                </div>
-              </motion.div>
+        {/* ================= BENEFITS SECTION ================= */}
 
-              {/* Section 4 */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className='grid grid-cols-1 md:grid-cols-2 gap-6 items-center'
-              >
-                <div>
-                  <img
-                    src="/market/seo/seo-4.png"
-                    alt="Local SEO"
-                    className='w-full h-64 object-cover rounded-2xl shadow-lg'
-                  />
-                </div>
-                <div>
-                  <h3 className='text-2xl font-bold text-gray-900 mb-4'>
-                    SEO Services in {cityName}: Developing Digital Roots
-                  </h3>
-                  <p className='text-gray-700 leading-relaxed mb-4'>
-                    {cityName} is rapidly turning out to be a digital powerhouse. Internet marketing is being utilized in businesses more than ever before. The demand of SEO services in {cityName} is growing because companies understand that the position on the search results directly affects the credibility and conversions.
-                  </p>
-                  <p className='text-gray-700 leading-relaxed'>
-                    SEO experts in {cityName} are aware of local market forces, cultural nuances and user search patterns.
-                  </p>
-                </div>
-              </motion.div>
+        <section className="py-10 sm:py-14">
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div className="mx-auto max-w-3xl text-center">
+
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-600">
+                Grow locally. Reach more customers.
+              </p>
+
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight">
+                SEO That Helps {cityName} Businesses Get Found
+              </h2>
+
+              <p className="mt-3 text-sm sm:text-base leading-6 text-slate-600">
+                Your customers are already searching online. Make it easier for them to discover, trust and contact your business.
+              </p>
+
             </div>
 
-            {/* Form Column - 1/3 */}
-            <div className='lg:col-span-1' id='contact-form'>
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className='bg-blue-50/90 rounded-2xl shadow-2xl p-8 sticky top-24'
-              >
-                <h3 className='text-2xl font-bold text-gray-900 mb-2'>Get Your Free SEO Audit</h3>
-                <p className='text-gray-600 mb-6'>Discover how we can boost your rankings!</p>
-                
-                <form onSubmit={handleSubmit} className='space-y-4'>
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+              {[
+                {
+                  icon: IconBolt,
+                  title: 'Better Website Speed',
+                  desc: 'Improve page experience and make your website easier to use.'
+                },
+                {
+                  icon: IconTarget,
+                  title: 'Local Keyword Strategy',
+                  desc: `Target relevant search terms used by customers in ${cityName}.`
+                },
+                {
+                  icon: IconChecks,
+                  title: 'Quality Lead Generation',
+                  desc: 'Guide visitors towards calls, enquiries and useful actions.'
+                },
+                {
+                  icon: IconLock,
+                  title: 'Trust-Building Presence',
+                  desc: 'Build credibility with useful content and a consistent online presence.'
+                }
+              ].map((item, i) => (
+
+                <div
+                  key={item.title}
+                  className={`rounded-xl border p-5 ${
+                    [
+                      'border-sky-100 bg-sky-50/80',
+                      'border-violet-100 bg-violet-50/70',
+                      'border-emerald-100 bg-emerald-50/70',
+                      'border-amber-100 bg-amber-50/70'
+                    ][i]
+                  }`}
+                >
+
+                  <item.icon
+                    size={30}
+                    className={[
+                      'text-sky-600',
+                      'text-violet-600',
+                      'text-emerald-600',
+                      'text-amber-600'
+                    ][i]}
+                  />
+
+                  <h3 className="mt-3 text-base font-extrabold">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-1 text-sm leading-5 text-slate-600">
+                    {item.desc}
+                  </p>
+
+                </div>
+
+              ))}
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* ================= SEO SERVICES ================= */}
+
+        <section id="seo-services" className="bg-slate-50 py-11 sm:py-14">
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div className="text-center max-w-3xl mx-auto">
+
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-600">
+                What we do
+              </p>
+
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold">
+                Our SEO Services in{' '}
+                <span className="text-blue-600">{cityName}</span>
+              </h2>
+
+              <p className="mt-3 text-sm sm:text-base text-slate-600">
+                A complete range of search engine optimization services designed around your business goals.
+              </p>
+
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+
+              {seoServices.map((service, index) => (
+
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: .45, delay: index * .06 }}
+                  className="group rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg"
+                >
+
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    {React.cloneElement(service.icon, { size: 27 })}
+                  </div>
+
+                  <h3 className="mt-4 text-lg font-extrabold text-slate-900">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    {service.description}
+                  </p>
+
+                  <a
+                    href="#contact-form"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-600 transition group-hover:gap-3"
+                  >
+                    Discuss your goals
+                    <IconArrowRight size={16} />
+                  </a>
+
+                </motion.div>
+
+              ))}
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* ================= LOCAL SEO SECTION ================= */}
+
+        <section className="py-11 sm:py-14">
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div className="grid lg:grid-cols-[.9fr_1.1fr] gap-8 items-center">
+
+              <div className="relative">
+
+                <div className="absolute -inset-3 rounded-3xl bg-sky-100" />
+
+                <img
+                  src="/market/seo/seo-4.png"
+                  alt={`Local SEO and Google Business Profile in ${cityName}`}
+                  className="relative h-[260px] sm:h-[340px] w-full rounded-2xl object-cover shadow-xl"
+                />
+
+              </div>
+
+              <div>
+
+                <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-600">
+                  Be visible in nearby searches
+                </p>
+
+                <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold">
+                  Local SEO & Google Business Profile in{' '}
+                  <span className="text-blue-600">{cityName}</span>
+                </h2>
+
+                <p className="mt-3 text-sm sm:text-base leading-6 text-slate-600">
+                  Connect with customers who are searching for products and services near them. We strengthen your local search presence through consistent business information, relevant location signals and review management.
+                </p>
+
+                <div className="mt-5 grid sm:grid-cols-2 gap-3">
+
+                  {[
+                    {
+                      title: 'Google Business Profile',
+                      desc: 'Optimize business details, categories, services and profile content.'
+                    },
+                    {
+                      title: 'NAP Consistency',
+                      desc: 'Keep your name, address and phone details consistent online.'
+                    },
+                    {
+                      title: 'Local Landing Pages',
+                      desc: 'Create relevant pages for the locations and services you target.'
+                    },
+                    {
+                      title: 'Review Management',
+                      desc: 'Build trust by encouraging and managing genuine customer feedback.'
+                    }
+                  ].map((x) => (
+
+                    <div
+                      key={x.title}
+                      className="rounded-xl border border-slate-200 bg-white p-4"
+                    >
+
+                      <h3 className="flex items-center gap-2 text-sm font-extrabold">
+                        <IconCheck size={17} className="text-emerald-600" />
+                        {x.title}
+                      </h3>
+
+                      <p className="mt-1 pl-6 text-xs leading-5 text-slate-600">
+                        {x.desc}
+                      </p>
+
+                    </div>
+
+                  ))}
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* ================= CASE STUDY BANNER ================= */}
+
+        <section className="px-4 sm:px-6 lg:px-8 pb-11 sm:pb-14">
+
+          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-gradient-to-r from-[#063b78] via-[#0755a5] to-[#087bd1] p-6 sm:p-8 lg:p-10 text-white shadow-xl">
+
+            <div className="absolute -right-16 -top-24 h-64 w-64 rounded-full border-[35px] border-white/10" />
+
+            <div className="relative grid lg:grid-cols-2 gap-7 items-center">
+
+              <div>
+
+                <span className="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
+                  Our experience
+                </span>
+
+                <h2 className="mt-4 text-2xl sm:text-3xl font-extrabold">
+                  Digital Growth Starts with a Strong Search Strategy
+                </h2>
+
+                <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100">
+                  We combine technical improvements, useful content and local search optimization to help businesses build a stronger digital presence in {cityName}.
+                </p>
+
+                <a
+                  href="#contact-form"
+                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-extrabold text-blue-700 hover:bg-blue-50"
+                >
+                  Talk to Our SEO Team
+                  <IconArrowRight size={17} />
+                </a>
+
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+
+                {[
+                  {
+                    value: '1640',
+                    label: 'Ratings',
+                    icon: IconStar
+                  },
+                  {
+                    value: '253+',
+                    label: 'Projects Done',
+                    icon: IconChartBar
+                  }
+                ].map((stat) => (
+
+                  <div
+                    key={stat.label}
+                    className="rounded-xl border border-white/20 bg-white/10 p-4 sm:p-5 backdrop-blur"
+                  >
+
+                    <stat.icon size={25} className="text-cyan-200" />
+
+                    <p className="mt-3 text-2xl sm:text-3xl font-extrabold">
+                      {stat.value}
+                    </p>
+
+                    <p className="mt-1 text-xs text-blue-100">
+                      {stat.label}
+                    </p>
+
+                  </div>
+
+                ))}
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* ================= INDUSTRIES ================= */}
+
+        <section className="bg-sky-50/70 py-11 sm:py-14">
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div className="text-center">
+
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-600">
+                Industries we support
+              </p>
+
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold">
+                SEO Strategies for Businesses Across {cityName}
+              </h2>
+
+              <p className="mt-3 text-sm text-slate-600">
+                We adapt our approach to your audience, industry and business objectives.
+              </p>
+
+            </div>
+
+            <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+              {[
+                {
+                  icon: IconChecks,
+                  title: 'Healthcare & Wellness',
+                  desc: 'Clinics, healthcare providers and wellness businesses.'
+                },
+                {
+                  icon: IconShoppingCart,
+                  title: 'Retail & eCommerce',
+                  desc: 'Online stores, product brands and local retailers.'
+                },
+                {
+                  icon: IconCode,
+                  title: 'Professional Services',
+                  desc: 'Consultants, agencies and service professionals.'
+                },
+                {
+                  icon: IconRocket,
+                  title: 'Education & Technology',
+                  desc: 'Training institutes, technology and education brands.'
+                }
+              ].map((item) => (
+
+                <div
+                  key={item.title}
+                  className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+                >
+
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <item.icon size={22} />
+                  </span>
+
                   <div>
-                    <label htmlFor='name' className='block text-sm font-semibold text-gray-700 mb-2'>
+                    <h3 className="text-sm font-extrabold">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-1 text-xs leading-5 text-slate-600">
+                      {item.desc}
+                    </p>
+                  </div>
+
+                </div>
+
+              ))}
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* ================= SEO APPROACH + WHY CHOOSE ================= */}
+
+        <section className="py-11 sm:py-14">
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 lg:gap-10">
+
+            <div>
+
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-600">
+                A clear process
+              </p>
+
+              <h2 className="mt-2 text-2xl font-extrabold">
+                A Practical SEO Roadmap for Your Business
+              </h2>
+
+              <p className="mt-2 text-sm text-slate-600">
+                Our SEO work focuses on the foundations that support sustainable search visibility.
+              </p>
+
+              <div className="mt-5 overflow-hidden rounded-xl border border-slate-200">
+
+                <div className="grid grid-cols-[1fr_1.4fr] bg-blue-700 px-4 py-3 text-xs font-bold text-white">
+                  <span>SEO Focus</span>
+                  <span>What We Work On</span>
+                </div>
+
+                {[
+                  {
+                    a: 'Website Audit',
+                    b: 'Technical health, speed and indexing checks'
+                  },
+                  {
+                    a: 'Keyword Research',
+                    b: 'Search intent and relevant keyword mapping'
+                  },
+                  {
+                    a: 'On-Page SEO',
+                    b: 'Content, headings, metadata and internal links'
+                  },
+                  {
+                    a: 'Local SEO',
+                    b: 'Business profile and location relevance'
+                  },
+                  {
+                    a: 'Performance Tracking',
+                    b: 'Traffic, rankings and enquiry trends'
+                  }
+                ].map((r, i) => (
+
+                  <div
+                    key={r.a}
+                    className={`grid grid-cols-[1fr_1.4fr] gap-3 px-4 py-3 text-xs ${
+                      i % 2 ? 'bg-slate-50' : 'bg-white'
+                    }`}
+                  >
+                    <span className="font-bold text-slate-800">
+                      {r.a}
+                    </span>
+
+                    <span className="text-slate-600">
+                      {r.b}
+                    </span>
+
+                  </div>
+
+                ))}
+
+              </div>
+
+            </div>
+
+            <div>
+
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-600">
+                Why work with us
+              </p>
+
+              <h2 className="mt-2 text-2xl font-extrabold">
+                Why {cityName} Businesses Choose Digital Solution 360
+              </h2>
+
+              <p className="mt-2 text-sm text-slate-600">
+                A focused approach, clear communication and SEO work aligned with your business needs.
+              </p>
+
+              <div className="mt-5 grid sm:grid-cols-2 gap-3">
+
+                {whyChooseUs.map((item, i) => (
+
+                  <div
+                    key={i}
+                    className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4"
+                  >
+
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                      <IconCheck size={19} />
+                    </span>
+
+                    <span className="text-sm font-semibold leading-5 text-slate-700">
+                      {item}
+                    </span>
+
+                  </div>
+
+                ))}
+
+              </div>
+
+              <div className="mt-4 rounded-xl bg-blue-50 p-4">
+
+                <p className="text-sm font-bold text-blue-900">
+                  SEO built around your business goals
+                </p>
+
+                <p className="mt-1 text-xs leading-5 text-slate-600">
+                  We prioritize relevant traffic, useful website experiences and meaningful enquiries over empty ranking promises.
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* ================= CONTENT IMAGE ROWS ================= */}
+
+        <section className="bg-slate-50 py-11 sm:py-14">
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+            {[
+              {
+                title: 'Organic SEO for Sustainable Growth',
+                desc: 'Organic SEO helps your website earn visibility through useful content, technical improvements and relevant authority signals. It is a long-term approach that can continue attracting interested visitors over time.',
+                img: '/market/seo/seo-6.png',
+                alt: 'Organic SEO strategy'
+              },
+              {
+                title: 'eCommerce SEO to Improve Product Discovery',
+                desc: 'eCommerce SEO improves product and category pages, site structure and search experience so shoppers can discover relevant products and navigate your online store more easily.',
+                img: '/market/seo/seo-3.png',
+                alt: 'eCommerce SEO'
+              },
+              {
+                title: 'Build a Stronger and More Trusted Brand',
+                desc: 'Consistent search visibility, helpful information and a well-optimized website can strengthen brand recognition and help potential customers feel confident choosing your business.',
+                img: '/market/seo/seo-8.png',
+                alt: 'SEO brand building'
+              }
+            ].map((item, i) => (
+
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="grid md:grid-cols-2 gap-6 items-center rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm"
+              >
+
+                <div className={`${i % 2 ? 'md:order-2' : ''}`}>
+
+                  <img
+                    src={item.img}
+                    alt={item.alt}
+                    className="h-52 sm:h-64 w-full rounded-xl object-cover"
+                  />
+
+                </div>
+
+                <div className={`${i % 2 ? 'md:order-1' : ''}`}>
+
+                  <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+                    SEO growth strategy
+                  </span>
+
+                  <h3 className="mt-2 text-xl sm:text-2xl font-extrabold">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-6 text-slate-600">
+                    {item.desc}
+                  </p>
+
+                  <a
+                    href="#contact-form"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-600"
+                  >
+                    Explore your SEO options
+                    <IconArrowRight size={16} />
+                  </a>
+
+                </div>
+
+              </motion.div>
+
+            ))}
+
+          </div>
+
+        </section>
+
+        {/* ================= CLIENTS ================= */}
+
+        <section className="py-10 sm:py-12">
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Clients />
+          </div>
+
+        </section>
+
+        {/* ================= FAQ + CONTACT FORM ================= */}
+
+        <section className="bg-sky-50/70 py-11 sm:py-14">
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.1fr_.9fr] gap-7 lg:gap-10 items-start">
+
+            {/* FAQ */}
+
+            <div>
+
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-600">
+                Have questions?
+              </p>
+
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold">
+                Frequently Asked Questions
+              </h2>
+
+              <p className="mt-2 mb-6 text-sm text-slate-600">
+                Find answers to common questions about SEO services in {cityName}.
+              </p>
+
+              <div className="space-y-3">
+
+                {faqs.map((faq, index) => (
+
+                  <div
+                    key={index}
+                    className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+                  >
+
+                    <button
+                      onClick={() => setOpenFaqIndex(openFaqIndex === index ? -1 : index)}
+                      className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left"
+                    >
+
+                      <span className="text-sm font-bold text-slate-900">
+                        {faq.question}
+                      </span>
+
+                      <IconChevronDown
+                        size={19}
+                        className={`shrink-0 text-blue-600 transition-transform ${
+                          openFaqIndex === index ? 'rotate-180' : ''
+                        }`}
+                      />
+
+                    </button>
+
+                    <motion.div
+                      initial={false}
+                      animate={{
+                        height: openFaqIndex === index ? 'auto' : 0,
+                        opacity: openFaqIndex === index ? 1 : 0
+                      }}
+                      transition={{ duration: .25 }}
+                      className="overflow-hidden"
+                    >
+
+                      <p className="px-4 pb-4 text-sm leading-6 text-slate-600">
+                        {faq.answer}
+                      </p>
+
+                    </motion.div>
+
+                  </div>
+
+                ))}
+
+              </div>
+
+            </div>
+
+            {/* CONTACT FORM */}
+
+            <div id="contact-form" className="lg:sticky lg:top-24">
+
+              <div className="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-xl">
+
+                <div className="bg-gradient-to-r from-blue-700 to-sky-500 p-5 sm:p-6 text-white">
+
+                  <span className="text-xs font-bold uppercase tracking-wider text-blue-100">
+                    Let's get started
+                  </span>
+
+                  <h2 className="mt-2 text-2xl font-extrabold">
+                    Get Your Free SEO Audit
+                  </h2>
+
+                  <p className="mt-2 text-sm text-blue-100">
+                    Tell us a little about your business. Our team will get in touch.
+                  </p>
+
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-4 p-5 sm:p-6">
+
+                  {/* NAME */}
+
+                  <div>
+
+                    <label
+                      htmlFor="name"
+                      className="mb-1.5 block text-xs font-bold text-slate-700"
+                    >
                       Full Name *
                     </label>
-                    <div className='relative'>
-                      <IconUser size={20} className='absolute left-3 top-3 text-gray-400' />
+
+                    <div className="relative">
+
+                      <IconUser
+                        size={18}
+                        className="absolute left-3 top-3 text-slate-400"
+                      />
+
                       <input
-                        type='text'
-                        id='name'
-                        name='name'
+                        type="text"
+                        id="name"
+                        name="name"
                         value={formData.name}
                         onChange={handleInputChange}
                         required
                         disabled={isSubmitting}
-                        className='w-full pl-10 pr-4 py-3 bg-white rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all disabled:bg-gray-100'
-                        placeholder='Enter your name'
+                        placeholder="Enter your name"
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:opacity-60"
                       />
+
                     </div>
+
                   </div>
 
+                  {/* EMAIL */}
+
                   <div>
-                    <label htmlFor='email' className='block text-sm font-semibold text-gray-700 mb-2'>
+
+                    <label
+                      htmlFor="email"
+                      className="mb-1.5 block text-xs font-bold text-slate-700"
+                    >
                       Email Address *
                     </label>
-                    <div className='relative'>
-                      <IconMail size={20} className='absolute left-3 top-3 text-gray-400' />
+
+                    <div className="relative">
+
+                      <IconMail
+                        size={18}
+                        className="absolute left-3 top-3 text-slate-400"
+                      />
+
                       <input
-                        type='email'
-                        id='email'
-                        name='email'
+                        type="email"
+                        id="email"
+                        name="email"
                         value={formData.email}
                         onChange={handleInputChange}
                         required
                         disabled={isSubmitting}
-                        className='w-full pl-10 pr-4 py-3 bg-white rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all disabled:bg-gray-100'
-                        placeholder='Enter your email'
+                        placeholder="Enter your email"
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:opacity-60"
                       />
+
                     </div>
+
                   </div>
 
+                  {/* PHONE */}
+
                   <div>
-                    <label htmlFor='phone' className='block text-sm font-semibold text-gray-700 mb-2'>
+
+                    <label
+                      htmlFor="phone"
+                      className="mb-1.5 block text-xs font-bold text-slate-700"
+                    >
                       Phone Number *
                     </label>
-                    <div className='relative'>
-                      <IconPhone size={20} className='absolute left-3 top-3 text-gray-400' />
+
+                    <div className="relative">
+
+                      <IconPhone
+                        size={18}
+                        className="absolute left-3 top-3 text-slate-400"
+                      />
+
                       <input
-                        type='tel'
-                        id='phone'
-                        name='phone'
+                        type="tel"
+                        id="phone"
+                        name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
                         required
                         disabled={isSubmitting}
-                        className='w-full pl-10 pr-4 py-3 bg-white rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all disabled:bg-gray-100'
-                        placeholder='Enter your phone'
+                        placeholder="Enter your phone"
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:opacity-60"
                       />
+
                     </div>
+
                   </div>
 
+                  {/* SUBMIT */}
+
                   <button
-                    type='submit'
+                    type="submit"
                     disabled={isSubmitting}
-                    className='w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300 hover:shadow-lg disabled:bg-gray-400 disabled:cursor-not-allowed'
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-400"
                   >
                     {isSubmitting ? 'Sending...' : 'Get Free SEO Audit'}
+                    <IconArrowRight size={17} />
                   </button>
 
                   {showThankYou && (
+
                     <motion.div
-                      initial={{ opacity: 0, y: -10 }}
+                      initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className='bg-green-50 border border-green-200 rounded-lg p-4 text-center'
+                      className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-center text-sm font-semibold text-emerald-800"
                     >
-                      <IconCheck size={24} className='text-green-600 mx-auto mb-2' />
-                      <p className='text-green-800 font-semibold'>Thank you! We&apos;ll contact you soon.</p>
+
+                      <IconCheck size={20} className="mx-auto mb-1" />
+
+                      Thank you! We'll contact you soon.
+
                     </motion.div>
+
                   )}
+
+                  <p className="text-center text-[11px] text-slate-500">
+                    Your details will only be used to respond to your enquiry.
+                  </p>
+
                 </form>
-              </motion.div>
+
+              </div>
+
             </div>
+
           </div>
-        </div>
-      </section>
 
-      {/* SEO Services Overview */}
-      <section className='py-10'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className='text-left lg:text-center mb-12'
-          >
-            <h2 className='text-3xl md:text-4xl font-bold text-gray-900 mb-4'>
-              Our Comprehensive SEO Services in {cityName}
-            </h2>
-            <p className='text-lg text-gray-600 max-w-3xl mx-auto'>
-              Professional SEO strategies designed to boost your online visibility and drive qualified traffic.
-            </p>
-          </motion.div>
+        </section>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
-            {seoServices.map((service, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className='bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all'
-              >
-                <div className={`text-${service.color}-600 mb-4`}>
-                  {service.icon}
-                </div>
-                <h3 className='text-xl font-bold text-gray-900 mb-3'>{service.title}</h3>
-                <p className='text-gray-600 leading-relaxed'>{service.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+        {/* ================= FINAL CTA ================= */}
 
-      {/* Why Choose Us */}
-      <section className='py-10'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className='grid grid-cols-1 md:grid-cols-2 gap-8 items-center'
-          >
+        <section className="bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500 py-10 sm:py-12 text-white">
+
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+
             <div>
-              <img
-                src="/market/seo/seo-5.png"
-                alt="Why Choose Us"
-                className='w-full h-96 object-cover rounded-2xl shadow-lg'
-              />
-            </div>
-            <div>
-              <h2 className='text-3xl md:text-4xl font-bold text-gray-900 mb-6'>
-                What Makes a Professional SEO Services Company Different?
+
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-100">
+                Take the next step
+              </p>
+
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold">
+                Ready to Grow Your Business in {cityName}?
               </h2>
-              <p className='text-gray-700 leading-relaxed mb-6'>
-                Every SEO agency does not make the cut. An effective company with SEO services focuses on transparency, planning, and performance. They are not going to deliver instant success as real SEO development takes time and patience.
-              </p>
-              <ul className='space-y-3'>
-                {whyChooseUs.map((item, index) => (
-                  <li key={index} className='flex items-start gap-3'>
-                    <IconCheck size={24} className='text-green-600 flex-shrink-0 mt-0.5' />
-                    <span className='text-gray-700'>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
-      {/* Additional Content Sections */}
-      <section className='py-10'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12'>
-          {/* Organic SEO */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className='grid grid-cols-1 md:grid-cols-2 gap-6 items-center'
-          >
-            <div className='order-2 md:order-1'>
-              <h3 className='text-2xl font-bold text-gray-900 mb-4'>
-                Organic SEO Services: Developing Long-Term Growth
-              </h3>
-              <p className='text-gray-700 leading-relaxed mb-4'>
-                As much as sponsored marketing can give quick awareness, it usually disappears once you give up on it. Organic SEO, in its turn, aims at long-term expansion by default search positions.
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-blue-100">
+                Build a stronger online presence with SEO strategies focused on visibility, relevant traffic and business growth.
               </p>
-              <p className='text-gray-700 leading-relaxed'>
-                Organic search engine optimization establishes credibility in your industry due to quality content, backlinks, and proper web optimization. The benefits are long-term, and the results may take longer to be realized.
-              </p>
-            </div>
-            <div className='order-1 md:order-2'>
-              <img
-                src="/market/seo/seo-6.png"
-                alt="Organic SEO"
-                className='w-full h-80 object-cover rounded-2xl shadow-lg'
-              />
-            </div>
-          </motion.div>
 
-          {/* eCommerce SEO */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className='grid grid-cols-1 md:grid-cols-2 gap-6 items-center'
-          >
-            <div>
-              <img
-                src="/market/seo/seo-3.png"
-                alt="eCommerce SEO"
-                className='w-full h-80 object-cover rounded-2xl shadow-lg'
-              />
             </div>
-            <div>
-              <h3 className='text-2xl font-bold text-gray-900 mb-4'>
-                eCommerce SEO: Boost Your Online Store
-              </h3>
-              <p className='text-gray-700 leading-relaxed mb-4'>
-                This type of search engine optimization optimizes product names, descriptions, photos and URLs. It will ensure that your store is seen when customers are looking at things online.
-              </p>
-              <p className='text-gray-700 leading-relaxed'>
-                In contrast to sponsored advertisements that cease to work once the budget is depleted, eCommerce SEO will keep on attracting visitors day and night. It is a long term investment that will yield permanent organic revenue and returning consumers.
-              </p>
-            </div>
-          </motion.div>
 
-          {/* Brand Building */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className='grid grid-cols-1 md:grid-cols-2 gap-6 items-center'
-          >
-            <div className='order-2 md:order-1'>
-              <h3 className='text-2xl font-bold text-gray-900 mb-4'>
-                The Effect of SEO in Brand Building
-              </h3>
-              <p className='text-gray-700 leading-relaxed mb-4'>
-                SEO is not only about traffic but also trust is built. By observing your brand high on search results a number of times, visitors are likely to associate with it and regard it as credible and of high quality. Gradually, this appreciation is transferred into loyalty.
-              </p>
-              <p className='text-gray-700 leading-relaxed'>
-                SEO enhances the authoritativeness of your brand through publication of valuable content, optimization of your website and getting back links with reputable websites.
-              </p>
-            </div>
-            <div className='order-1 md:order-2'>
-              <img
-                src="/market/seo/seo-8.png"
-                alt="Brand Building"
-                className='w-full h-80 object-cover rounded-2xl shadow-lg'
-              />
-            </div>
-          </motion.div>
-        </div>
-      </section>
+            <button
+              onClick={() => window.dispatchEvent(new Event('openFloatPopup'))}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-extrabold text-blue-700 shadow-lg transition hover:bg-blue-50"
+            >
+              Get Free Consultation
+              <IconArrowRight size={18} />
+            </button>
 
-      {/* Clients Section */}
-      <section className='py-10'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-          <Clients />
-        </div>
-      </section>
-
-      {/* FAQs Section */}
-      <section className='py-10 '>
-        <div className='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8'>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className='text-center mb-12'
-          >
-            <h2 className='text-3xl md:text-4xl font-bold text-gray-900 mb-4'>
-              Frequently Asked Questions
-            </h2>
-          </motion.div>
-
-          <div className='space-y-4'>
-            {faqs.map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className='bg-white rounded-xl shadow-xl overflow-hidden'
-              >
-                <button
-                  onClick={() => setOpenFaqIndex(openFaqIndex === index ? -1 : index)}
-                  className='w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors'
-                >
-                  <h3 className='text-lg font-bold text-gray-900 pr-4'>{faq.question}</h3>
-                  <IconChevronDown 
-                    size={24} 
-                    className={`flex-shrink-0 text-blue-600 transition-transform duration-300 ${openFaqIndex === index ? 'rotate-180' : ''}`}
-                  />
-                </button>
-                <motion.div
-                  initial={false}
-                  animate={{ 
-                    height: openFaqIndex === index ? 'auto' : 0,
-                    opacity: openFaqIndex === index ? 1 : 0
-                  }}
-                  transition={{ duration: 0.3 }}
-                  className='overflow-hidden'
-                >
-                  <p className='px-6 pb-4 text-gray-600 leading-relaxed'>{faq.answer}</p>
-                </motion.div>
-              </motion.div>
-            ))}
           </div>
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className='py-10 bg-blue-600 '>
-        <div className='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left lg:text-center'>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className='text-white'
-          >
-            <h2 className='text-3xl md:text-4xl font-bold mb-6'>
-              Ready to Dominate Search Results in {cityName}?
-            </h2>
-            <p className='text-xl text-blue-100 mb-6 leading-relaxed'>
-              SEO bridges the gap by making your website more relevant and authoritative. It assists in keeping your products or services in mind of the people that are actively searching for your products or services.
-            </p>
-            <p className='text-lg text-blue-100 mb-8'>
-              The exposure in {cityName} where the customers are digitally savvy results in more growth and revenue. Let&apos;s make your business the first choice for customers searching online!
-            </p>
-            <Link href='/contact'>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className='bg-white text-blue-600 px-10 py-4 rounded-full font-bold text-lg hover:shadow-2xl transition-all duration-300'
-              >
-                Start Your SEO Journey Today
-              </motion.button>
-            </Link>
-          </motion.div>
-        </div>
-      </section>
+        </section>
+
+      </main>
+
     </BgLayout>
   );
 }
