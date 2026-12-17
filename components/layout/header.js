@@ -3,9 +3,8 @@
 import Link from 'next/link'
 import React, { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react'
-import { IconMenu2, IconX, IconChevronDown } from '@tabler/icons-react'
+import { IconMenu2, IconX, IconChevronDown, IconMapPin, IconPhone, IconMail} from '@tabler/icons-react'
 import { FaTimes } from 'react-icons/fa'
-
 function Header() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [hovered, setHovered] = useState(null);
@@ -184,6 +183,49 @@ function Header() {
 
     return (
         <header ref={ref}>
+        
+{/* TOP INFORMATION BAR */}
+<div className="fixed top-0 left-0 right-0 z-[60] w-full bg-gradient-to-r from-[#071d43] via-[#103c78] to-[#071d43] text-white shadow-sm">
+        
+  <div className="max-w-[1500px] mx-auto px-3 sm:px-5 lg:px-8 min-h-[36px] flex items-center justify-between gap-3">
+
+    {/* LEFT: ADDRESS */}
+    <a
+      href="https://www.google.com/maps/search/?api=1&query=SB-203+KR+Puram+TC+Palya+Bypass+Road+Anandapura+Bengaluru+Karnataka"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-2 text-[10px] sm:text-xs font-medium tracking-wide hover:text-blue-200 transition-colors min-w-0"
+    >
+      <IconMapPin size={15} className="shrink-0 text-white" />
+
+      <span className="truncate">
+        SB-203, KR Puram TC Palya By Pass Rd, Near Anandapura, Anandapura, Battarahalli, Bengaluru, Karnataka
+      </span>
+    </a>
+
+    {/* RIGHT: CONTACT DETAILS */}
+    <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+
+      <a
+        href="tel:+919990556217"
+        className="flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold hover:text-blue-200 transition-colors whitespace-nowrap"
+      >
+        <IconPhone size={14} />
+        <span>+91 99905 56217</span>
+      </a>
+
+      <a
+        href="mailto:info@digitalsolution360.com"
+        className="hidden sm:flex items-center gap-1.5 text-xs font-semibold hover:text-blue-200 transition-colors whitespace-nowrap"
+      >
+        <IconMail size={15} />
+        <span>info@digitalsolution360.com</span>
+      </a>
+
+    </div>
+  </div>
+</div>
+
             {/* Desktop Header */}
             <motion.div
                 initial={{ y: -100, opacity: 0 }}
@@ -202,7 +244,8 @@ function Header() {
                     stiffness: 200,
                     damping: 50,
                 }}
-                className='fixed top-0 left-0 right-0 hidden lg:flex flex-row justify-around mx-auto py-3  items-center rounded-b-2xl z-50 bg-white'
+                // className='fixed top-0 left-0 right-0 hidden lg:flex flex-row justify-around mx-auto py-3  items-center rounded-b-2xl z-50 bg-white'
+                className='fixed top-[36px] left-0 right-0 hidden lg:flex flex-row justify-around mx-auto py-3 items-center rounded-b-2xl z-50 bg-white'
             >
                 <div>
                     <Link href="/">
@@ -442,7 +485,8 @@ function Header() {
                     stiffness: 200,
                     damping: 50,
                 }}
-                className='fixed top-0 left-0 right-0 bg-white flex lg:hidden flex-col w-full mt-4 rounded-xl shadow-2xl z-50'
+                // className='fixed top-0 left-0 right-0 bg-white flex lg:hidden flex-col w-full mt-4 rounded-xl shadow-2xl z-50'
+                   className='fixed top-[36px] left-0 right-0 bg-white flex lg:hidden flex-col w-full rounded-b-xl shadow-2xl z-50'
             >
                 <div className='flex flex-row justify-between items-center px-4 py-4'>
                     <Link href="/">
@@ -589,10 +633,12 @@ function Header() {
                     )}
                 </AnimatePresence>
             </motion.div>
+            {/* Header Content Spacer */}
+            <div className="h-[110px] lg:h-[120px]" aria-hidden="true" />
 
             {/* Popup Form */}
             {showForm && (
-                <div className='fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4'>
+                <div className='fixed inset-0 bg-black/80 flex items-center justify-center z-100 p-4'>
                     <div className='bg-white rounded-lg shadow-2xl w-full max-w-md relative animate-fadeIn'>
                         {/* Close Button */}
                         <button
