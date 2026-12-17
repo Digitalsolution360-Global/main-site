@@ -634,7 +634,8 @@ function Header() {
                 </AnimatePresence>
             </motion.div>
             {/* Header Content Spacer */}
-            <div className="h-[110px] lg:h-[120px]" aria-hidden="true" />
+            {/* <div className="h-[110px] lg:h-[120px]" aria-hidden="true" /> */}
+            <div className="h-[72px] lg:h-[96px]" aria-hidden="true" />
 
             {/* Popup Form */}
             {showForm && (
