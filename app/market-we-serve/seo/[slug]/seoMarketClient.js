@@ -310,12 +310,17 @@ const reviewSchema = {
                           <>
                             <li className="text-white">›</li>
                             <li>
-                              <Link
-                                href={`/${stateSlug}`}
-                                className="text-white hover:text-amber-500 transition-colors"
-                              >
-                                {stateName}
-                              </Link>
+                              {stateSlug == 'void' ? (
+                                <span className="text-white hover:text-amber-500 transition-colors">{stateName}</span>
+                              ) : (
+                                <Link
+                                  href={`/${stateSlug}`}
+                                  className="text-white hover:text-amber-500 transition-colors"
+                                >
+                                  {stateName}
+                                </Link>
+                              )}
+                              
                             </li>
                           </>
                         )}
@@ -385,7 +390,70 @@ const reviewSchema = {
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
             {/* Content Column - 2/3 */}
-            <div className='lg:col-span-2 space-y-12'>
+            {locationData.description ? (
+              <div
+  className="
+    lg:col-span-2
+    space-y-12
+    text-base
+    text-gray-700
+    leading-relaxed
+    break-words
+
+    [&_h1]:text-3xl
+    [&_h1]:font-bold
+    [&_h1]:text-gray-900
+    [&_h1]:mb-5
+
+    [&_h2]:text-2xl
+    [&_h2]:font-bold
+    [&_h2]:text-gray-900
+    [&_h2]:mb-4
+
+    [&_h3]:text-xl
+    [&_h3]:font-bold
+    [&_h3]:text-gray-900
+    [&_h3]:mb-4
+
+    [&_p]:text-gray-700
+    [&_p]:leading-relaxed
+    [&_p]:mb-4
+
+    [&_a]:text-blue-600
+    [&_a]:underline
+    [&_a:hover]:text-blue-800
+
+    [&_img]:w-full
+    [&_img]:h-64
+    [&_img]:object-cover
+    [&_img]:rounded-2xl
+    [&_img]:shadow-lg
+    [&_img]:my-6
+
+    [&_ul]:list-disc
+    [&_ul]:pl-6
+    [&_ul]:mb-4
+
+    [&_ol]:list-decimal
+    [&_ol]:pl-6
+    [&_ol]:mb-4
+
+    [&_li]:mb-2
+
+    [&_strong]:font-bold
+    [&_strong]:text-gray-900
+
+    [&_blockquote]:border-l-4
+    [&_blockquote]:border-blue-500
+    [&_blockquote]:pl-4
+    [&_blockquote]:my-5
+  "
+  dangerouslySetInnerHTML={{
+    __html: locationData.description || ''
+  }}
+/>
+            ) : (
+              <div className='lg:col-span-2 space-y-12'>
               {/* Section 1 */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -495,6 +563,8 @@ const reviewSchema = {
                 </div>
               </motion.div>
             </div>
+          )}
+            
 
             {/* Form Column - 1/3 */}
             <div className='lg:col-span-1' id='contact-form'>
