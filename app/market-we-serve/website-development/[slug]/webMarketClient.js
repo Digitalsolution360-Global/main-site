@@ -659,7 +659,7 @@ const reviewSchema = {
       </section>
       {/* Service Cards from Content */}
 
-                <section className='py-20 px-4 md:px-8 lg:px-16 bg-slate-900'>
+                {/* <section className='py-20 px-4 md:px-8 lg:px-16 bg-slate-900'>
                     <div className='max-w-7xl mx-auto'>
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
@@ -695,10 +695,10 @@ const reviewSchema = {
                         </div>
                     </div>
                 </section>
-         
+          */}
 
       {/* Services Overview */}
-      <section className='py-10'>
+      {/* <section className='py-10'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -771,10 +771,10 @@ const reviewSchema = {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Development Process */}
-      <section className='py-10'>
+      {/* <section className='py-10'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -810,10 +810,10 @@ const reviewSchema = {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Core Values */}
-      <section className='py-10'>
+      {/* <section className='py-10'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -847,13 +847,13 @@ const reviewSchema = {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Additional Content Sections with Images */}
-      <section className='py-10'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12'>
+      {/* <section className='py-10'>
+        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12'> */}
           {/* Digital Trust */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -878,10 +878,10 @@ const reviewSchema = {
                 className='w-full h-80 object-cover rounded-2xl shadow-lg'
               />
             </div>
-          </motion.div>
+          </motion.div> */}
 
           {/* Digital Experience */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -906,10 +906,10 @@ const reviewSchema = {
                 It starts with a comprehensive consultation to better know what you want to achieve, your audience, and market. We will then develop a designer plan to describe how your website will be designed.
               </p>
             </div>
-          </motion.div>
+          </motion.div> */}
 
           {/* Ecommerce Solutions */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -934,10 +934,10 @@ const reviewSchema = {
                 className='w-full h-80 object-cover rounded-2xl shadow-lg'
               />
             </div>
-          </motion.div>
+          </motion.div> */}
 
           {/* Support and Maintenance */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -962,9 +962,9 @@ const reviewSchema = {
                 Have to make new features or change the layout of your site? Not an issue. Our dedicated support team will ensure that your website is moving in line with your business.
               </p>
             </div>
-          </motion.div>
-        </div>
-      </section>
+          </motion.div> */}
+        {/* </div>
+      </section> */}
 
       {/* Clients Section */}
       <section className='py-10'>

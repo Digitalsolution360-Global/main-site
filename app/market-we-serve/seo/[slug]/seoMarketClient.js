@@ -665,7 +665,7 @@ const reviewSchema = {
       </section>
 
       {/* SEO Services Overview */}
-      <section className='py-10'>
+      {/* <section className='py-10'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -701,10 +701,10 @@ const reviewSchema = {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Why Choose Us */}
-      <section className='py-10'>
+      {/* <section className='py-10'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -738,12 +738,12 @@ const reviewSchema = {
             </div>
           </motion.div>
         </div>
-      </section>
+      </section> */}
 
       {/* Additional Content Sections */}
-      <section className='py-10'>
+      {/* <section className='py-10'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12'>
-          {/* Organic SEO */}
+        
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -771,7 +771,7 @@ const reviewSchema = {
             </div>
           </motion.div>
 
-          {/* eCommerce SEO */}
+         
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -799,7 +799,6 @@ const reviewSchema = {
             </div>
           </motion.div>
 
-          {/* Brand Building */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -827,7 +826,7 @@ const reviewSchema = {
             </div>
           </motion.div>
         </div>
-      </section>
+      </section> */}
 
       {/* Clients Section */}
       <section className='py-10'>

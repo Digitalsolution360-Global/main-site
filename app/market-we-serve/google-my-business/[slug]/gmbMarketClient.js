@@ -492,7 +492,7 @@ const reviewSchema = {
       </section>
 
       {/* Expert Procedures Section */}
-      <section className='py-10'>
+      {/* <section className='py-10'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -549,10 +549,10 @@ const reviewSchema = {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Benefits Section */}
-      <section className='py-10'>
+      {/* <section className='py-10'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -590,10 +590,10 @@ const reviewSchema = {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Services List Section */}
-      <section className='py-10'>
+      {/* <section className='py-10'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -623,10 +623,10 @@ const reviewSchema = {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Industries We Serve */}
-      <section className='py-10'>
+      {/* <section className='py-10'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -665,7 +665,7 @@ const reviewSchema = {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Clients Section */}
       <section className='py-10'>
