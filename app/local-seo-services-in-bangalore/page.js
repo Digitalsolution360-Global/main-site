@@ -36,6 +36,7 @@ import {
   BadgeCheck,
   Smartphone,
   Handshake,
+  Wallet,
 } from "lucide-react";
 
 import Header from "@/components/layout/header";
