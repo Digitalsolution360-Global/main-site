@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect } from 'react'
 import { motion, useAnimationFrame, useMotionValue, useTransform, useInView } from 'motion/react'
 import { IconUsers, IconBriefcase, IconCalendar, IconThumbUp } from '@tabler/icons-react'
+import Image from "next/image";
 
 function Clients() {
   const statsRef = useRef(null);
