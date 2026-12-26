@@ -829,11 +829,9 @@ const reviewSchema = {
       </section> */}
 
       {/* Clients Section */}
-      <section className='py-10'>
-        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+    
           <Clients />
-        </div>
-      </section>
+        
 
       {/* FAQs Section */}
       <section className='py-10 '>
