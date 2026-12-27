@@ -70,7 +70,7 @@ function Clients() {
   ];
 
   // Duplicate clients array multiple times for seamless infinite scroll
-  const duplicatedClients = [...clients, ...clients, ...clients, ...clients];
+  // const duplicatedClients = [...clients, ...clients, ...clients, ...clients];
 
   const [isPaused, setIsPaused] = useState(false);
   const xPos = useMotionValue(0);
@@ -122,7 +122,7 @@ function Clients() {
 
       {/* ---------- Clients Grid ---------- */}
       <div className='max-w-[1700px] mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6'>
-        {duplicatedClients.map((client, index) => (
+        {clients.map((client, index) => (
           <motion.div
             key={client.name}
             initial={{ opacity: 0, y: 20 }}
